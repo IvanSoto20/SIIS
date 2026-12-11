@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 
 # CARGAR EL DATASET LIMPIO GENERADO EN LA FASE 3
-df_maestro = pd.read_pickle("./df_maestro_limpio_2024.pkl")
+df_maestro = pd.read_pickle("../data/interim/df_maestro_limpio.pkl")
 print(f"Dataset limpio cargado: {df_maestro.shape[0]} filas y {df_maestro.shape[1]} columnas.")
 
 # ==============================================================================
@@ -631,5 +631,5 @@ print("==========================================")
 assert nulos_totales_fase4 == 0, "ERROR: Hay valores nulos en los ratios creados."
 assert infinitos_totales_fase4 == 0, "ERROR: Hay valores infinitos en los ratios creados."
 
-df_maestro.to_pickle("./df_maestro_con_ratios_2024.pkl")
-print("Archivo 'df_maestro_con_ratios_2024.pkl' guardado con éxito.")
+df_maestro.to_pickle("../data/processed/df_maestro_con_ratios.pkl")
+print("Archivo 'df_maestro_con_ratios.pkl' guardado con éxito.")

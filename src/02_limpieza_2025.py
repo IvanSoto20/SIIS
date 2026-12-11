@@ -2,7 +2,7 @@ import pandas as pd
 import numpy as np
 
 # CARGAR EL df_maestro
-df_maestro = pd.read_pickle("./df_maestro_crudo_2024.pkl")
+df_maestro = pd.read_pickle("../data/interim/df_maestro_crudo.pkl")
 print(f"Dataset cargado: {df_maestro.shape[0]} filas y {df_maestro.shape[1]} columnas.")
 
 # ==========================
@@ -19,8 +19,7 @@ correcciones_fechas = {
     r'^0189': '1989',
     r'^0199': '1999',
     r'^0997': '1997',
-    r'^0015': '2015',
-    r'^0986': '1986'
+    r'^0015': '2015'
 }
 
 for patron, reemplazo in correcciones_fechas.items():
@@ -47,9 +46,6 @@ df_maestro['Concepto del Revisor fiscal en su informe'] = df_maestro['Concepto d
 df_maestro['Estos estados financieros presentan información reexpresada?'] = df_maestro['Estos estados financieros presentan información reexpresada?'].fillna('NO')
 df_maestro['Estado actual'] = df_maestro['Estado actual'].fillna('ACTIVA')
 df_maestro['Razón social de la sociedad'] = df_maestro['Razón social de la sociedad'].fillna('SIN RAZÓN SOCIAL')
-# Agregar '^0986': '1986' en el diccionario correcciones_fechas, y en el punto 4 agregar:
-df_maestro['El Máximo Órgano Social aprobó distribuir utilidades del ejercicio inmediatamente anterior'] = (df_maestro['El Máximo Órgano Social aprobó distribuir utilidades del ejercicio inmediatamente anterior'].fillna('NO')
-)
 
 # VERIFICACIÓN DE NULOS DEL PASO 1
 columnas_paso_uno = [
@@ -71,22 +67,6 @@ print(f"Mediana de edad aplicada a los 7 casos sin fecha válida: {mediana_edad:
 # ==========================
 # PASO 2: LIMPIEZA ARCHIVO 2 (210030_ESTADO DE SITUACIÓN FINANCIERA)
 # ==========================
-
-# 0. ELIMINAR EMPRESAS CON FILAS PRINCIPALES VACÍAS EN PERIODO ACTUAL (BALANCE O RESULTADOS EN 2024)
-columnas_estructurales_obligatorias = [
-    'Total de activos (Assets)',
-    'Total pasivos (Liabilities)',
-    'Patrimonio total (Equity)',
-    'Activos corrientes totales (CurrentAssets)',
-    'Efectivo y equivalentes al efectivo (CashAndCashEquivalents)',
-    'Ingresos de actividades ordinarias (Revenue)',
-    'Ganancia (pérdida) (ProfitLoss)',
-    'Ganancia (pérdida) por actividades de operación (GananciaPerdidaPorActividadesDeOperacion)',
-    'Ganancia bruta (GrossProfit)'
-]
-filas_antes = len(df_maestro)
-df_maestro = df_maestro.dropna(subset=columnas_estructurales_obligatorias).reset_index(drop=True)
-print(f"Empresas eliminadas por tener Balance o Resultados en blanco en Periodo Actual: {filas_antes - len(df_maestro)}")
 
 # 1. IMPUTAR CON $0 LAS SUBCUENTAS DONDE NaN SIGNIFICA AUSENCIA DE SALDO O DEUDA A CORTO PLAZO
 columnas_imputar_cero_archivo_dos = [
@@ -318,8 +298,6 @@ df_maestro.loc[mascara_gan_negativa, col_per_activos] = (
 )
 df_maestro[col_gan_activos] = df_maestro[col_gan_activos].clip(lower=0)
 df_maestro[col_per_activos] = df_maestro[col_per_activos].abs()
-df_maestro[col_total_empleados] = df_maestro[col_total_empleados].abs()
-df_maestro[col_despidos] = df_maestro[col_despidos].abs()
 
 # 3. CORREGIR EL ERROR DE LOS "TRES CEROS DE MÁS" EN VENTA DE ACTIVOS (CONTRA TOTAL DE ACTIVOS)
 mascara_tres_ceros_activos = (
@@ -362,5 +340,5 @@ print("==========================================")
 
 assert total_nulos_dataset == 0, "ERROR: Todavía quedan valores nulos en el dataset."
 
-df_maestro.to_pickle("../py/df_maestro_limpio_2024.pkl")
-print("Archivo 'df_maestro_limpio_2024.pkl' guardado con éxito.")
+df_maestro.to_pickle("../data/interim/df_maestro_limpio.pkl")
+print("Archivo 'df_maestro_limpio.pkl' guardado con éxito.")

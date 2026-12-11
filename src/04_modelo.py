@@ -22,7 +22,7 @@ def division_segura(numerador, denominador, valor_defecto, limite_inf, limite_su
     return np.clip(resultado, limite_inf, limite_sup)
 
 
-CARPETA = os.path.dirname(os.path.abspath(__file__))
+CARPETA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "processed")
 
 df_2024 = pd.read_pickle(os.path.join(CARPETA, "df_maestro_con_ratios_2024.pkl"))
 df_2025 = pd.read_pickle(os.path.join(CARPETA, "df_maestro_con_ratios.pkl"))

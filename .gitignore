@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Entornos virtuales
+.venv/
+venv/
+env/
+
+# Variables de entorno
+.env
+
+# Editores y sistema
+.vscode/
+.idea/
+.github/modernize/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Archivos temporales de Office
+~$*

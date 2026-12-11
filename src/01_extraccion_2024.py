@@ -35,7 +35,7 @@ columnas_caratula = [
     'El Máximo Órgano Social aprobó distribuir utilidades del ejercicio inmediatamente anterior'
 ]
 
-df_caratula = pd.read_excel("../SIIS/10000_Carátula.xlsx", usecols=columnas_caratula)
+df_caratula = pd.read_excel("../data/raw/2024/10000_Carátula.xlsx", usecols=columnas_caratula)
 limpiar_nit(df_caratula)
 
 df_caratula = df_caratula.sort_values(by=['NIT', 'Fecha de Corte'])
@@ -69,7 +69,7 @@ columnas_archivo_dos = [
     'Fecha de Corte'
 ]
 
-df_archivo_dos = pd.read_excel("../SIIS/210030_Estado de situación financiera, corriente_no corriente.xlsx", usecols=columnas_archivo_dos)
+df_archivo_dos = pd.read_excel("../data/raw/2024/210030_Estado de situación financiera, corriente_no corriente.xlsx", usecols=columnas_archivo_dos)
 limpiar_nit(df_archivo_dos)
 
 # ESCUDO PRE-MERGE
@@ -115,7 +115,7 @@ df_maestro = pd.merge(df_caratula, df_archivo_dos, on='NIT', how='left')
 # ESCUDO POST-MERGE
 assert len(df_maestro) == len(df_caratula), "ERROR. El cruce alteró las filas maestras."
 
-print(f"\nCruce exitoso! Columnas actuales: {len(df_maestro.columns)}")
+print(f"\n¡Cruce exitoso! Columnas actuales: {len(df_maestro.columns)}")
 print("\n--- INFORME DE NULOS (Vacíos que dejó el Archivo 2) ---")
 print(df_maestro[columnas_archivo_dos_actualizar].isnull().sum())
 
@@ -141,7 +141,7 @@ columnas_archivo_tres = [
     'Fecha de Corte'
 ]
 
-df_archivo_tres = pd.read_excel("../SIIS/310030_Estado de resultado integral, resultado del periodo, por funcion de gasto.xlsx", usecols=columnas_archivo_tres)
+df_archivo_tres = pd.read_excel("../data/raw/2024/310030_Estado de resultado integral, resultado del periodo, por funcion de gasto.xlsx", usecols=columnas_archivo_tres)
 limpiar_nit(df_archivo_tres)
 
 # ESCUDO PRE-MERGE
@@ -199,7 +199,7 @@ columnas_archivo_cuatro = [
     'Fecha de Corte'
 ]
 
-df_archivo_cuatro = pd.read_excel("../SIIS/410030_Estado del resultado integral, componentes ORI presentados netos de impuestos.xlsx", usecols=columnas_archivo_cuatro)
+df_archivo_cuatro = pd.read_excel("../data/raw/2024/410030_Estado del resultado integral, componentes ORI presentados netos de impuestos.xlsx", usecols=columnas_archivo_cuatro)
 limpiar_nit(df_archivo_cuatro)
 
 # ESCUDO PRE-MERGE
@@ -249,7 +249,7 @@ columnas_archivo_cinco = [
     'Fecha de Corte'
 ]
 
-df_archivo_cinco = pd.read_excel("../SIIS/520000_Estado de flujos de efectivo - método indirecto.xlsx", usecols=columnas_archivo_cinco)
+df_archivo_cinco = pd.read_excel("../data/raw/2024/520000_Estado de flujos de efectivo - método indirecto.xlsx", usecols=columnas_archivo_cinco)
 limpiar_nit(df_archivo_cinco)
 
 # ESCUDO PRE-MERGE
@@ -299,7 +299,7 @@ columnas_archivo_seis = [
     'Fecha de Corte'
 ]
 
-df_archivo_seis = pd.read_excel("../SIIS/610010_Estado de cambios en el patrimonio.xlsx", usecols=columnas_archivo_seis)
+df_archivo_seis = pd.read_excel("../data/raw/2024/610010_Estado de cambios en el patrimonio.xlsx", usecols=columnas_archivo_seis)
 limpiar_nit(df_archivo_seis)
 
 # ESCUDO PRE-MERGE
@@ -356,7 +356,7 @@ columnas_archivo_ocho = [
     'Fecha de Corte'
 ]
 
-df_archivo_ocho = pd.read_excel("../SIIS/801000_Notas - Cuentas comerciales por cobrar y otras cuentas por cobrar.xlsx", usecols=columnas_archivo_ocho)
+df_archivo_ocho = pd.read_excel("../data/raw/2024/801000_Notas - Cuentas comerciales por cobrar y otras cuentas por cobrar.xlsx", usecols=columnas_archivo_ocho)
 limpiar_nit(df_archivo_ocho)
 
 # ESCUDO PRE-MERGE
@@ -428,7 +428,7 @@ columnas_archivo_catorce = [
     'Fecha de Corte'
 ]
 
-df_archivo_catorce = pd.read_excel("../SIIS/801600_Notas - Cuentas comerciales por pagar, otras cuentas por pagar y otros pasivos.xlsx", usecols=columnas_archivo_catorce)
+df_archivo_catorce = pd.read_excel("../data/raw/2024/801600_Notas - Cuentas comerciales por pagar, otras cuentas por pagar y otros pasivos.xlsx", usecols=columnas_archivo_catorce)
 limpiar_nit(df_archivo_catorce)
 
 # ESCUDO PRE-MERGE
@@ -480,7 +480,7 @@ columnas_archivo_diecisiete = [
     'Fecha de Corte'
 ]
 
-df_archivo_diecisiete = pd.read_excel("../SIIS/801800b_Notas - Analisis de otras ganancias (pérdidas) y otros gastos.xlsx", usecols=columnas_archivo_diecisiete)
+df_archivo_diecisiete = pd.read_excel("../data/raw/2024/801800b_Notas - Analisis de otras ganancias (pérdidas) y otros gastos.xlsx", usecols=columnas_archivo_diecisiete)
 limpiar_nit(df_archivo_diecisiete)
 
 # ESCUDO PRE-MERGE
@@ -523,5 +523,5 @@ del df_archivo_diecisiete
 # ==========================
 # EXPORTAR CONSOLIDADO CRUDO PARA FASE DE LIMPIEZA
 # ==========================
-df_maestro.to_pickle("../SIIS/df_maestro_crudo.pkl")
-print("\nArchivo 'df_maestro_crudo.pkl' guardado con éxito Listo para el Script 2.")
+df_maestro.to_pickle("../data/interim/df_maestro_crudo_2024.pkl")
+print("\nArchivo 'df_maestro_crudo_2024.pkl' guardado con éxito Listo para el Script 2.")
