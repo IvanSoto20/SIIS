@@ -14,7 +14,7 @@
     "build": "vite build",
     "start": "node server/dev.js",
     "preview": "vite preview",
-    "test": "node --test \"server/test/*.test.js\""
+    "test": "node --test \"server/test/*.test.js\" \"src/miempresa/*.test.js\""
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.2",

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { obtenerEjemplo, obtenerMeta, obtenerPerfil, predecir } from './api.js';
 import Historial from './components/Historial.jsx';
+import MiEmpresa from './components/MiEmpresa.jsx';
 import Navegacion from './components/Navegacion.jsx';
 import Pasos from './components/Pasos.jsx';
 import PasoBuscar from './components/PasoBuscar.jsx';
@@ -12,7 +13,7 @@ import { entero, porcentaje } from './format.js';
 import useHistorial from './useHistorial.js';
 
 const formatoFecha = new Intl.DateTimeFormat('es-CO', { dateStyle: 'medium', timeStyle: 'short' });
-const TITULOS = { prediccion: 'Predicción de insolvencia', historial: 'Historial de predicciones', modelo: 'Modelo y desempeño' };
+const TITULOS = { prediccion: 'Predicción de insolvencia', miempresa: 'Mi empresa', historial: 'Historial de predicciones', modelo: 'Modelo y desempeño' };
 const CLAVE_MENU = 'siis-menu-colapsado';
 const MIN_PROCESO_MS = 1100; // el paso 3 se muestra al menos este tiempo para que se lea el avance
 
@@ -30,6 +31,8 @@ export default function App() {
   const [guardadoEn, setGuardadoEn] = useState(null); // fecha ISO si el resultado viene del historial
   const [claveResultado, setClaveResultado] = useState(0);
   const [completo, setCompleto] = useState(false);
+  const [miResultado, setMiResultado] = useState(null); // resultado de la empresa propia
+  const [miGuardadoEn, setMiGuardadoEn] = useState(null);
   const [cargandoPerfil, setCargandoPerfil] = useState(false);
   const [error, setError] = useState(null);
   const [colapsado, setColapsado] = useState(() => localStorage.getItem(CLAVE_MENU) === '1');
@@ -143,6 +146,12 @@ export default function App() {
   const abrirDelHistorial = useCallback(
     (item) => {
       setError(null);
+      if (item.resultado.origen === 'propia') {
+        setMiResultado(item.resultado);
+        setMiGuardadoEn(item.fecha);
+        setVista('miempresa');
+        return;
+      }
       setPerfil(item.resultado.empresa);
       setResultado(item.resultado);
       setGuardadoEn(item.fecha);
@@ -212,6 +221,7 @@ export default function App() {
                     recientes={historial.items}
                     onAbrirReciente={abrirDelHistorial}
                     inputRef={inputRef}
+                    onMiEmpresa={() => setVista('miempresa')}
                   />
                 )}
                 {paso === 2 && perfil && <PerfilEmpresa perfil={perfil} onPredecir={ejecutar} onVolver={() => irPaso(1)} hayResultado={!!resultado} />}
@@ -224,6 +234,17 @@ export default function App() {
                 )}
               </div>
             </>
+          )}
+
+          {vista === 'miempresa' && (
+            <MiEmpresa
+              meta={meta}
+              resultado={miResultado}
+              guardadoEn={miGuardadoEn}
+              onResultado={(r) => { setMiResultado(r); setMiGuardadoEn(null); }}
+              onGuardar={historial.agregar}
+              onVolverAFormulario={() => { setMiResultado(null); setMiGuardadoEn(null); }}
+            />
           )}
 
           {vista === 'historial' && (

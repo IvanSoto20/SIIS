@@ -9,6 +9,7 @@ const Icono = ({ d }) => (
 
 const ITEMS = [
   { id: 'prediccion', texto: 'Predicción', icono: ['M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14z', 'M21 21l-4.3-4.3'] },
+  { id: 'miempresa', texto: 'Mi empresa', icono: ['M4 21V5l8-3 8 3v16', 'M9 21v-5h6v5', 'M9 9h.01', 'M12 9h.01', 'M15 9h.01', 'M9 12.5h.01', 'M12 12.5h.01', 'M15 12.5h.01'] },
   { id: 'historial', texto: 'Historial', icono: ['M12 7v5l3 2', 'M3 12a9 9 0 1 0 3-6.7', 'M3 4v4h4'] },
   { id: 'modelo', texto: 'Modelo', icono: ['M4 20V10', 'M10 20V4', 'M16 20v-7', 'M22 20H2'] },
 ];

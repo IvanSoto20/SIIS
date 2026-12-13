@@ -22,6 +22,19 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python src/05_exportar_app.py
 ```
 
+## Mi empresa (datos propios)
+
+La vista **Mi empresa** recibe los estados financieros del usuario (encuesta, pegado desde Excel o CSV) y los pasa por la misma
+secuencia que el dataset: limpieza → ratios → modelo. Solo 9 cuentas son obligatorias; las fechas son opcionales
+(sin fecha de constitución se usa la edad mediana del panel, igual que `02_limpieza_2024.py`).
+
+En producción corre en Node (`server/pipeline.js`), un port de `02_limpieza_2024.py`, `03_ratios_2024.py` y los ratios de
+`04_modelo.py`. `server/test/pipeline.test.js` lo compara contra lo que producen los scripts reales en 2.617 empresas
+(fixture generada con `src/06_fixture_pipeline.py`). Si cambias una regla en los scripts, regenera la fixture.
+Los datos no se guardan en el servidor.
+
+El ejemplo ficticio (`public/ejemplos/ejemplo-empresa-riesgo-alto.csv` y `.xlsx`) sale de `src/07_ejemplo_empresa_ficticia.py`.
+
 ## Desarrollo local
 
 ```bash
@@ -49,6 +62,8 @@ No requiere variables de entorno.
 | GET | `/api/empresas/:nit` | Datos descriptivos de la empresa |
 | GET | `/api/ejemplo` | Empresa al azar |
 | POST | `/api/predict` `{ "nit": "..." }` | Predicción completa |
+| POST | `/api/propia/predecir` | Empresa propia: datos crudos → pipeline → modelo |
+| GET | `/api/propia/campos` | Catálogo de campos del formulario |
 
 ## Nota de interpretación
 

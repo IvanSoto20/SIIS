@@ -1,0 +1,559 @@
+{
+ "secciones": [
+  {
+   "id": "balance",
+   "titulo": "Estado de situación financiera",
+   "subtitulo": "Balance general al cierre del año"
+  },
+  {
+   "id": "resultados",
+   "titulo": "Estado de resultados",
+   "subtitulo": "Ingresos, costos, gastos y utilidad del año"
+  },
+  {
+   "id": "flujo",
+   "titulo": "Flujo de efectivo",
+   "subtitulo": "Estado de flujos de efectivo del año"
+  },
+  {
+   "id": "notas",
+   "titulo": "Notas a los estados financieros",
+   "subtitulo": "Opcionales: si no las tienes, déjalas vacías (se toman como 0)"
+  }
+ ],
+ "campos": [
+  {
+   "id": "activos_totales",
+   "columna": "Total de activos (Assets)",
+   "seccion": "balance",
+   "requerido": true,
+   "etiqueta": "Total de activos",
+   "ayuda": "Suma de todos los activos al cierre del año.",
+   "sinonimos": [
+    "total activos",
+    "activos totales",
+    "total de activos",
+    "total activo",
+    "assets",
+    "total assets"
+   ]
+  },
+  {
+   "id": "pasivos_totales",
+   "columna": "Total pasivos (Liabilities)",
+   "seccion": "balance",
+   "requerido": true,
+   "etiqueta": "Total pasivos",
+   "ayuda": "Suma de pasivos corrientes y no corrientes.",
+   "sinonimos": [
+    "total pasivos",
+    "pasivos totales",
+    "total de pasivos",
+    "total pasivo",
+    "liabilities",
+    "total liabilities"
+   ]
+  },
+  {
+   "id": "patrimonio",
+   "columna": "Patrimonio total (Equity)",
+   "seccion": "balance",
+   "requerido": true,
+   "etiqueta": "Patrimonio total",
+   "ayuda": "Total del patrimonio. Si es negativo, escríbelo con signo menos.",
+   "sinonimos": [
+    "patrimonio total",
+    "total patrimonio",
+    "patrimonio",
+    "patrimonio neto",
+    "total patrimonio neto",
+    "equity",
+    "total equity"
+   ]
+  },
+  {
+   "id": "activos_corrientes",
+   "columna": "Activos corrientes totales (CurrentAssets)",
+   "seccion": "balance",
+   "requerido": true,
+   "etiqueta": "Activos corrientes",
+   "ayuda": "Activos que se convierten en efectivo en menos de un año.",
+   "sinonimos": [
+    "activos corrientes",
+    "total activos corrientes",
+    "activos corrientes totales",
+    "activo corriente",
+    "total activo corriente",
+    "current assets"
+   ]
+  },
+  {
+   "id": "pasivos_corrientes",
+   "columna": "Pasivos corrientes totales (CurrentLiabilities)",
+   "seccion": "balance",
+   "requerido": false,
+   "etiqueta": "Pasivos corrientes",
+   "ayuda": "Obligaciones a pagar en menos de un año. Muy recomendado: si queda vacío se toma como 0.",
+   "sinonimos": [
+    "pasivos corrientes",
+    "total pasivos corrientes",
+    "pasivos corrientes totales",
+    "pasivo corriente",
+    "total pasivo corriente",
+    "current liabilities"
+   ]
+  },
+  {
+   "id": "efectivo",
+   "columna": "Efectivo y equivalentes al efectivo (CashAndCashEquivalents)",
+   "seccion": "balance",
+   "requerido": true,
+   "etiqueta": "Efectivo y equivalentes",
+   "ayuda": "Caja y bancos.",
+   "sinonimos": [
+    "efectivo y equivalentes al efectivo",
+    "efectivo y equivalentes",
+    "efectivo",
+    "caja y bancos",
+    "disponible",
+    "cash and cash equivalents",
+    "cash"
+   ]
+  },
+  {
+   "id": "inventarios",
+   "columna": "Inventarios corrientes (Inventories)",
+   "seccion": "balance",
+   "requerido": false,
+   "etiqueta": "Inventarios",
+   "ayuda": "Mercancías, materias primas y productos terminados.",
+   "sinonimos": [
+    "inventarios",
+    "inventarios corrientes",
+    "existencias",
+    "inventories"
+   ]
+  },
+  {
+   "id": "cxc_corrientes",
+   "columna": "Cuentas comerciales por cobrar y otras cuentas por cobrar corrientes (TradeAndOtherCurrentReceivables)",
+   "seccion": "balance",
+   "requerido": false,
+   "etiqueta": "Cuentas por cobrar corrientes",
+   "ayuda": "Deudores comerciales y otras cuentas por cobrar a corto plazo.",
+   "sinonimos": [
+    "cuentas comerciales por cobrar y otras cuentas por cobrar corrientes",
+    "cuentas por cobrar corrientes",
+    "deudores comerciales y otras cuentas por cobrar",
+    "cuentas por cobrar",
+    "deudores",
+    "cartera",
+    "trade and other current receivables",
+    "trade receivables"
+   ]
+  },
+  {
+   "id": "intangibles",
+   "columna": "Activos intangibles distintos de la plusvalía (IntangibleAssetsOtherThanGoodwill)",
+   "seccion": "balance",
+   "requerido": false,
+   "etiqueta": "Activos intangibles",
+   "ayuda": "Intangibles distintos de la plusvalía (marcas, software, licencias).",
+   "sinonimos": [
+    "activos intangibles distintos de la plusvalia",
+    "activos intangibles",
+    "intangibles",
+    "intangible assets"
+   ]
+  },
+  {
+   "id": "impuestos_corrientes",
+   "columna": "Pasivos por impuestos corrientes, corriente (CurrentTaxLiabilitiesCurrent)",
+   "seccion": "balance",
+   "requerido": false,
+   "etiqueta": "Pasivos por impuestos corrientes",
+   "ayuda": "Impuestos por pagar (renta, IVA, retenciones) en el corto plazo.",
+   "sinonimos": [
+    "pasivos por impuestos corrientes",
+    "impuestos corrientes por pagar",
+    "impuestos por pagar",
+    "pasivo por impuestos corrientes",
+    "current tax liabilities"
+   ]
+  },
+  {
+   "id": "otros_pasivos_financieros_corrientes",
+   "columna": "Otros pasivos financieros corrientes (OtherCurrentFinancialLiabilities)",
+   "seccion": "balance",
+   "requerido": false,
+   "etiqueta": "Otros pasivos financieros corrientes",
+   "ayuda": "Obligaciones financieras y préstamos a menos de un año.",
+   "sinonimos": [
+    "otros pasivos financieros corrientes",
+    "obligaciones financieras corrientes",
+    "obligaciones financieras",
+    "prestamos corrientes",
+    "other current financial liabilities"
+   ]
+  },
+  {
+   "id": "ingresos",
+   "columna": "Ingresos de actividades ordinarias (Revenue)",
+   "seccion": "resultados",
+   "requerido": true,
+   "etiqueta": "Ingresos ordinarios",
+   "ayuda": "Ventas o ingresos de la operación.",
+   "sinonimos": [
+    "ingresos de actividades ordinarias",
+    "ingresos ordinarios",
+    "ingresos operacionales",
+    "ventas",
+    "ventas netas",
+    "ingresos",
+    "revenue",
+    "sales"
+   ]
+  },
+  {
+   "id": "costo_ventas",
+   "columna": "Costo de ventas (CostOfSales)",
+   "seccion": "resultados",
+   "requerido": false,
+   "etiqueta": "Costo de ventas",
+   "ayuda": "Escríbelo en positivo.",
+   "sinonimos": [
+    "costo de ventas",
+    "costos de ventas",
+    "costo de venta",
+    "costo de los bienes vendidos",
+    "cost of sales",
+    "cost of goods sold"
+   ]
+  },
+  {
+   "id": "ganancia_bruta",
+   "columna": "Ganancia bruta (GrossProfit)",
+   "seccion": "resultados",
+   "requerido": true,
+   "etiqueta": "Ganancia bruta",
+   "ayuda": "Ingresos menos costo de ventas.",
+   "sinonimos": [
+    "ganancia bruta",
+    "utilidad bruta",
+    "resultado bruto",
+    "gross profit"
+   ]
+  },
+  {
+   "id": "gastos_administracion",
+   "columna": "Gastos de administración (AdministrativeExpense)",
+   "seccion": "resultados",
+   "requerido": false,
+   "etiqueta": "Gastos de administración",
+   "ayuda": "Escríbelo en positivo.",
+   "sinonimos": [
+    "gastos de administracion",
+    "gastos administrativos",
+    "administration expense",
+    "administrative expense"
+   ]
+  },
+  {
+   "id": "gastos_ventas",
+   "columna": "Gastos de ventas (DistributionCosts)",
+   "seccion": "resultados",
+   "requerido": false,
+   "etiqueta": "Gastos de ventas",
+   "ayuda": "Gastos de distribución y ventas, en positivo.",
+   "sinonimos": [
+    "gastos de ventas",
+    "gastos de distribucion",
+    "costos de distribucion",
+    "distribution costs",
+    "selling expenses"
+   ]
+  },
+  {
+   "id": "ebit",
+   "columna": "Ganancia (pérdida) por actividades de operación (GananciaPerdidaPorActividadesDeOperacion)",
+   "seccion": "resultados",
+   "requerido": true,
+   "etiqueta": "Resultado operacional",
+   "ayuda": "Utilidad o pérdida operativa (antes de intereses e impuestos).",
+   "sinonimos": [
+    "ganancia perdida por actividades de operacion",
+    "ganancia por actividades de operacion",
+    "resultado operacional",
+    "utilidad operacional",
+    "utilidad operativa",
+    "ebit",
+    "resultado de actividades de la operacion",
+    "operating profit"
+   ]
+  },
+  {
+   "id": "costos_financieros",
+   "columna": "Costos financieros (FinanceCosts)",
+   "seccion": "resultados",
+   "requerido": false,
+   "etiqueta": "Costos financieros",
+   "ayuda": "Intereses y gastos financieros, en positivo.",
+   "sinonimos": [
+    "costos financieros",
+    "gastos financieros",
+    "intereses",
+    "finance costs",
+    "financial expenses"
+   ]
+  },
+  {
+   "id": "otros_ingresos",
+   "columna": "Otros ingresos (OtherIncome)",
+   "seccion": "resultados",
+   "requerido": false,
+   "etiqueta": "Otros ingresos",
+   "ayuda": "Ingresos no operacionales.",
+   "sinonimos": [
+    "otros ingresos",
+    "ingresos no operacionales",
+    "other income"
+   ]
+  },
+  {
+   "id": "impuesto_renta",
+   "columna": "Ingreso (gasto) por impuestos (IncomeTaxExpenseContinuingOperations)",
+   "seccion": "resultados",
+   "requerido": false,
+   "etiqueta": "Gasto por impuesto de renta",
+   "ayuda": "Gasto por impuestos del año, en positivo.",
+   "sinonimos": [
+    "ingreso gasto por impuestos",
+    "gasto por impuesto de renta",
+    "impuesto de renta",
+    "gasto por impuestos",
+    "provision impuesto de renta",
+    "income tax expense",
+    "income tax"
+   ]
+  },
+  {
+   "id": "ganancia_neta",
+   "columna": "Ganancia (pérdida) (ProfitLoss)",
+   "seccion": "resultados",
+   "requerido": true,
+   "etiqueta": "Ganancia (pérdida) neta",
+   "ayuda": "Utilidad o pérdida del ejercicio. Si es pérdida, con signo menos.",
+   "sinonimos": [
+    "ganancia perdida",
+    "ganancia neta",
+    "utilidad neta",
+    "resultado del ejercicio",
+    "resultado neto",
+    "utilidad del ejercicio",
+    "perdida del ejercicio",
+    "profit loss",
+    "net income",
+    "net profit"
+   ]
+  },
+  {
+   "id": "resultado_integral",
+   "columna": "Resultado integral total (ComprehensiveIncome)",
+   "seccion": "resultados",
+   "requerido": false,
+   "etiqueta": "Resultado integral total",
+   "ayuda": "Ganancia neta más otro resultado integral. Si lo dejas vacío se usa la ganancia neta.",
+   "sinonimos": [
+    "resultado integral total",
+    "resultado integral",
+    "total resultado integral",
+    "comprehensive income",
+    "total comprehensive income"
+   ]
+  },
+  {
+   "id": "flujo_operacion",
+   "columna": "Flujos de efectivo netos procedentes de (utilizados en) actividades de operación (CashFlowsFromUsedInOperatingActivities)",
+   "seccion": "flujo",
+   "requerido": false,
+   "etiqueta": "Flujo de caja operativo",
+   "ayuda": "Flujo neto de las actividades de operación (negativo si consumió caja).",
+   "sinonimos": [
+    "flujos de efectivo netos procedentes de utilizados en actividades de operacion",
+    "flujo de efectivo de operacion",
+    "flujo de caja operativo",
+    "flujo de caja de operacion",
+    "flujo de operacion",
+    "actividades de operacion",
+    "operating cash flow",
+    "cash flows from operating activities"
+   ]
+  },
+  {
+   "id": "flujo_inversion",
+   "columna": "Flujos de efectivo netos procedentes de (utilizados en) actividades de inversión (CashFlowsFromUsedInInvestingActivities)",
+   "seccion": "flujo",
+   "requerido": false,
+   "etiqueta": "Flujo de caja de inversión",
+   "ayuda": "Flujo neto de las actividades de inversión.",
+   "sinonimos": [
+    "flujos de efectivo netos procedentes de utilizados en actividades de inversion",
+    "flujo de efectivo de inversion",
+    "flujo de caja de inversion",
+    "flujo de inversion",
+    "actividades de inversion",
+    "investing cash flow",
+    "cash flows from investing activities"
+   ]
+  },
+  {
+   "id": "flujo_financiacion",
+   "columna": "Flujos de efectivo netos procedentes de (utilizados en) actividades de financiación (CashFlowsFromUsedInFinancingActivities)",
+   "seccion": "flujo",
+   "requerido": false,
+   "etiqueta": "Flujo de caja de financiación",
+   "ayuda": "Flujo neto de las actividades de financiación.",
+   "sinonimos": [
+    "flujos de efectivo netos procedentes de utilizados en actividades de financiacion",
+    "flujo de efectivo de financiacion",
+    "flujo de caja de financiacion",
+    "flujo de financiacion",
+    "actividades de financiacion",
+    "financing cash flow",
+    "cash flows from financing activities"
+   ]
+  },
+  {
+   "id": "cxc_total",
+   "columna": "Total saldo del ejercicio [miembro] (CxCTotalMiembro)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Cartera: saldo total",
+   "ayuda": "Nota de cuentas por cobrar: saldo total del ejercicio.",
+   "sinonimos": [
+    "total saldo del ejercicio",
+    "saldo total de cartera",
+    "cartera total",
+    "total cuentas por cobrar",
+    "total receivables"
+   ]
+  },
+  {
+   "id": "cxc_vencidas",
+   "columna": "Total cuentas por cobrar vencidas [miembro] (CxCTotalVencidasMiembro)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Cartera vencida",
+   "ayuda": "Nota de cuentas por cobrar: total vencido.",
+   "sinonimos": [
+    "total cuentas por cobrar vencidas",
+    "cartera vencida",
+    "cuentas por cobrar vencidas",
+    "overdue receivables"
+   ]
+  },
+  {
+   "id": "cxc_vencidas_360",
+   "columna": "Valor vencidas de mas de 360 días [miembro] (CxCVencidasMasDeTrescientossesentaDiasMiembro)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Cartera vencida a más de 360 días",
+   "ayuda": "Parte de la cartera vencida con más de un año de mora.",
+   "sinonimos": [
+    "cartera vencida a mas de 360 dias",
+    "vencidas de mas de 360 dias",
+    "cartera mayor a 360 dias",
+    "cuentas por cobrar vencidas mas de 360 dias"
+   ]
+  },
+  {
+   "id": "cxp_vencidas",
+   "columna": "Total obligaciones vencidas [miembro] (CxPTotalObligacionesVencidasMiembro)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Obligaciones vencidas con proveedores",
+   "ayuda": "Nota de cuentas por pagar: total vencido.",
+   "sinonimos": [
+    "total obligaciones vencidas",
+    "obligaciones vencidas",
+    "cuentas por pagar vencidas",
+    "proveedores vencidos",
+    "overdue payables"
+   ]
+  },
+  {
+   "id": "cxp_vencidas_360",
+   "columna": "Valor obligaciones vencidas de mas de 360 días [miembro] (CxPObligacionesVencidasMasDeTrescientossesentaDiasMiembro)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Obligaciones vencidas a más de 360 días",
+   "ayuda": "Parte de las obligaciones vencidas con más de un año de mora.",
+   "sinonimos": [
+    "obligaciones vencidas a mas de 360 dias",
+    "obligaciones vencidas de mas de 360 dias",
+    "cuentas por pagar vencidas mas de 360 dias"
+   ]
+  },
+  {
+   "id": "ganancia_venta_activos",
+   "columna": "Ganancias por la disposicion de activos (Ganancias_por_la_disposicion_de_activos)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Ganancia por venta de activos",
+   "ayuda": "Utilidad por venta de activos fijos.",
+   "sinonimos": [
+    "ganancias por la disposicion de activos",
+    "ganancia por venta de activos",
+    "utilidad en venta de activos",
+    "gain on disposal of assets"
+   ]
+  },
+  {
+   "id": "perdida_venta_activos",
+   "columna": "Pérdidas por disposición de activos (Perdidas_por_disposicion_de_activos)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Pérdida por venta de activos",
+   "ayuda": "Pérdida por venta de activos fijos, en positivo.",
+   "sinonimos": [
+    "perdidas por disposicion de activos",
+    "perdida por venta de activos",
+    "perdida en venta de activos",
+    "loss on disposal of assets"
+   ]
+  },
+  {
+   "id": "gasto_terminacion",
+   "columna": "Gastos por beneficios de terminación (TerminationBenefitsExpense)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Indemnizaciones por terminación",
+   "ayuda": "Gasto por beneficios de terminación de contratos.",
+   "sinonimos": [
+    "gastos por beneficios de terminacion",
+    "indemnizaciones",
+    "indemnizaciones por despido",
+    "beneficios por terminacion",
+    "termination benefits expense"
+   ]
+  },
+  {
+   "id": "gasto_empleados",
+   "columna": "Total de gastos por beneficios a los empleados (EmployeeBenefitsExpense)",
+   "seccion": "notas",
+   "requerido": false,
+   "etiqueta": "Gasto total en empleados",
+   "ayuda": "Nómina y beneficios a empleados del año.",
+   "sinonimos": [
+    "total de gastos por beneficios a los empleados",
+    "gastos de personal",
+    "gastos por beneficios a los empleados",
+    "gasto de nomina",
+    "nomina",
+    "gastos de empleados",
+    "employee benefits expense",
+    "personnel expenses"
+   ]
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 import Buscador from './Buscador.jsx';
 import { porcentaje } from '../format.js';
 
-export default function PasoBuscar({ onSeleccionar, onAlAzar, perfilActual, onContinuar, recientes, onAbrirReciente, inputRef }) {
+export default function PasoBuscar({ onSeleccionar, onAlAzar, perfilActual, onContinuar, recientes, onAbrirReciente, inputRef, onMiEmpresa }) {
   return (
     <div className="paso-contenido">
       <section className="panel panel--buscador paso-hero">
@@ -15,6 +15,17 @@ export default function PasoBuscar({ onSeleccionar, onAlAzar, perfilActual, onCo
           </button>
         )}
       </section>
+
+      <button type="button" className="tarjeta-propia" onClick={onMiEmpresa}>
+        <span className="tarjeta-propia__icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 21V5l8-3 8 3v16" /><path d="M9 21v-5h6v5" /></svg>
+        </span>
+        <span>
+          <strong>¿Quieres evaluar tu propia empresa?</strong>
+          <small>Ingresa tus estados financieros con una encuesta o pegándolos desde Excel.</small>
+        </span>
+        <span aria-hidden="true">→</span>
+      </button>
 
       {recientes.length > 0 && (
         <section aria-label="Consultadas recientemente">

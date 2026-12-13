@@ -6,7 +6,7 @@ async function pedir(ruta, opciones, signal) {
   } catch {
     /* respuesta sin JSON */
   }
-  if (!r.ok) throw new Error(cuerpo?.error || `Error ${r.status}`);
+  if (!r.ok) throw Object.assign(new Error(cuerpo?.error || `Error ${r.status}`), { campo: cuerpo?.campo, faltan: cuerpo?.faltan });
   return cuerpo;
 }
 
@@ -16,3 +16,5 @@ export const obtenerPerfil = (nit) => pedir(`/api/empresas/${nit}`);
 export const obtenerEjemplo = () => pedir('/api/ejemplo');
 export const predecir = (nit) =>
   pedir('/api/predict', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ nit }) });
+export const predecirPropia = (cuerpo) =>
+  pedir('/api/propia/predecir', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(cuerpo) });

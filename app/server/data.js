@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { contribuciones, logit, valorBase } from './lightgbm.js';
+import { advertencias, validarEntrada, variablesDelModelo } from './pipeline.js';
 
 const leerJson = (nombre, gz) => {
   const buf = fs.readFileSync(new URL(`./data/${nombre}`, import.meta.url));
@@ -105,10 +106,12 @@ export function empresaAlAzar() {
   return resumenEmpresa(Math.floor(Math.random() * datos().n));
 }
 
-/** Corre el modelo sobre las variables 2024 de la empresa y arma toda la respuesta. */
-export function predecir(i) {
-  const { modelo, emp, meta, nVar, n, columnasOrdenadas, probOrdenadas } = datos();
-  const x = emp.x[i];
+/**
+ * Evalúa el modelo sobre un vector de variables (en el orden de modelo.features) y arma la respuesta completa.
+ * La comparten las empresas del dataset y las empresas propias; solo cambian el perfil y la verificación.
+ */
+function construirRespuesta(x, empresa, verificacion, extra = {}) {
+  const { modelo, meta, nVar, n, columnasOrdenadas, probOrdenadas } = datos();
   const z = logit(modelo, x);
   const probabilidad = sigmoide(z);
   const phi = contribuciones(modelo, x);
@@ -117,14 +120,13 @@ export function predecir(i) {
 
   const variables = meta.variables.map((v, j) => {
     const valor = x[j];
-    const col = columnasOrdenadas[j];
     return {
       nombre: v.nombre,
       etiqueta: v.etiqueta,
       grupo: v.grupo,
       formato: v.formato,
       valor,
-      percentil: (100 * limiteSuperior(col, valor)) / n,
+      percentil: (100 * limiteSuperior(columnasOrdenadas[j], valor)) / n,
       mediana_panel: v.estadisticas.mediana,
       contribucion: phi[j],
       efecto: Math.abs(phi[j]) < 0.005 ? 'neutro' : phi[j] > 0 ? 'sube' : 'baja',
@@ -135,15 +137,8 @@ export function predecir(i) {
   const tramo = meta.calibracion.find((t) => probabilidad >= t.desde && probabilidad < t.hasta + (t.hasta >= 1 ? 1e-9 : 0));
   const menores = limiteSuperior(probOrdenadas, probabilidad - 1e-15);
 
-  const real = {
-    quiebra: emp.quiebra_2025[i] === 1,
-    estado_2025: emp.estado_2025[i],
-    patrimonio_negativo: emp.patrimonio_negativo_2025[i] === 1,
-    proceso_legal: emp.proceso_legal_2025[i] === 1,
-  };
-
   return {
-    empresa: perfilEmpresa(i),
+    empresa,
     prediccion: {
       probabilidad,
       corte,
@@ -162,11 +157,7 @@ export function predecir(i) {
       suma_contribuciones: phi.reduce((s, v) => s + v, 0),
       variables,
     },
-    verificacion: {
-      probabilidad_validacion_cruzada: emp.prob_oof[i],
-      semaforo_validacion_cruzada: emp.prob_oof[i] >= corte ? 'rojo' : 'verde',
-      resultado_real_2025: real,
-    },
+    verificacion,
     modelo: {
       tipo: 'LightGBM (clasificador binario)',
       arboles: meta.n_arboles,
@@ -174,7 +165,55 @@ export function predecir(i) {
       anio_datos: 2024,
       anio_objetivo: 2025,
     },
+    ...extra,
   };
+}
+
+/** Empresa del dataset: variables ya calculadas por los scripts + contraste con lo que pasó en 2025. */
+export function predecir(i) {
+  const { emp, meta } = datos();
+  return construirRespuesta(emp.x[i], perfilEmpresa(i), {
+    probabilidad_validacion_cruzada: emp.prob_oof[i],
+    semaforo_validacion_cruzada: emp.prob_oof[i] >= meta.corte ? 'rojo' : 'verde',
+    resultado_real_2025: {
+      quiebra: emp.quiebra_2025[i] === 1,
+      estado_2025: emp.estado_2025[i],
+      patrimonio_negativo: emp.patrimonio_negativo_2025[i] === 1,
+      proceso_legal: emp.proceso_legal_2025[i] === 1,
+    },
+  });
+}
+
+/**
+ * Empresa propia: datos crudos -> limpieza (02) -> ratios (03 y 04) -> modelo.
+ * No se guarda nada: la solicitud se procesa en memoria y se responde.
+ */
+export function predecirPropia(cuerpo) {
+  const { modelo } = datos();
+  const { entrada, identidad, unidad } = validarEntrada(cuerpo);
+  const { x, limpio, ajustes } = variablesDelModelo(entrada, modelo.features);
+  const empresa = {
+    nit: identidad.nit ?? 'sin NIT',
+    razon_social: identidad.razon_social,
+    ciiu: identidad.ciiu ?? 'No indicado',
+    estado_actual: 'ACTIVA',
+    punto_entrada: 'Ingreso manual',
+    concepto_revisor_fiscal: limpio.revisor,
+    estados_reexpresados: limpio.reexpresados,
+    distribuyo_utilidades: limpio.distribuyo_utilidades,
+  };
+  return construirRespuesta(x, empresa, null, {
+    origen: 'propia',
+    pipeline: {
+      unidad,
+      fecha_corte: entrada.fecha_corte,
+      edad_anios: limpio.edad,
+      entradas: entrada.valores, // en miles de pesos, tal como los recibe el modelo
+      limpios: limpio.valores,
+      ajustes,
+      advertencias: advertencias(entrada, limpio, ajustes),
+    },
+  });
 }
 
 export { valorBase };

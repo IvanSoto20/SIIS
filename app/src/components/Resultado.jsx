@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useContador, useMontado } from '../animaciones.js';
+import Advertencias from './Advertencias.jsx';
 import DetalleVariable from './DetalleVariable.jsx';
+import ProcesoDatos from './ProcesoDatos.jsx';
 import { entero, montoDesdeLog, percentil, porcentaje, signado, valorVariable } from '../format.js';
 
 // Escala raíz cuadrada: separa las probabilidades bajas, que son las que importan.
@@ -259,8 +261,25 @@ const TABS = [
   ['variables', 'Variables'],
   ['tecnico', 'Técnico'],
 ];
+const TAB_PROCESO = ['proceso', 'Datos y proceso'];
 
-export default function Resultado({ r, meta, onNueva, onRepetir }) {
+/** Para empresas propias no hay resultado real de 2025: se explica qué significa la cifra. */
+function PanelPropia({ p }) {
+  return (
+    <section className="panel aparece" style={{ '--d': '80ms' }} aria-label="Sobre esta estimación">
+      <header className="panel__cab"><span>Sobre esta estimación</span></header>
+      <p className="nota-panel">Es una estimación del modelo con los datos que ingresaste; no hay un resultado real de 2025 con el cual contrastarla.</p>
+      <dl className="lista-datos">
+        <div><dt>Riesgo del panel (promedio)</dt><dd className="mono">{porcentaje(p.tasa_base)}</dd></div>
+        <div><dt>Esta empresa vs. el panel</dt><dd className="mono">{p.veces_tasa_base >= 10 ? entero(p.veces_tasa_base) : p.veces_tasa_base.toFixed(1).replace('.', ',')}×</dd></div>
+      </dl>
+    </section>
+  );
+}
+
+export default function Resultado({ r, meta, onNueva, onRepetir, etiquetaNueva = 'Nueva consulta', etiquetaRepetir = 'Ejecutar de nuevo' }) {
+  const propia = r.origen === 'propia';
+  const tabs = propia ? [...TABS, TAB_PROCESO] : TABS;
   const [tab, setTab] = useState('resumen');
   const [detalle, setDetalle] = useState(null);
   const infoPorNombre = useMemo(() => new Map((meta?.variables ?? []).map((v) => [v.nombre, v])), [meta]);
@@ -276,17 +295,19 @@ export default function Resultado({ r, meta, onNueva, onRepetir }) {
           <span className={`etiqueta-sem etiqueta-sem--${p.semaforo}`}>{p.semaforo === 'rojo' ? 'Rojo' : 'Verde'}</span>
           <div>
             <h2>{r.empresa.razon_social}</h2>
-            <span className="mono">NIT {r.empresa.nit}</span>
+            <span className="mono">{propia ? `Empresa propia${r.empresa.nit !== 'sin NIT' ? ` · NIT ${r.empresa.nit}` : ''}` : `NIT ${r.empresa.nit}`}</span>
           </div>
         </div>
         <div className="res-cab__acciones">
-          <button type="button" className="boton boton--sec" onClick={onRepetir}>Ejecutar de nuevo</button>
-          <button type="button" className="boton boton--primario" onClick={onNueva}>Nueva consulta</button>
+          <button type="button" className="boton boton--sec" onClick={onRepetir}>{etiquetaRepetir}</button>
+          <button type="button" className="boton boton--primario" onClick={onNueva}>{etiquetaNueva}</button>
         </div>
       </div>
 
-      <div className="tabs" role="tablist" aria-label="Secciones del resultado" style={{ '--n': TABS.length, '--i': TABS.findIndex(([id]) => id === tab) }}>
-        {TABS.map(([id, t]) => (
+      {propia && <Advertencias avisos={r.pipeline.advertencias} />}
+
+      <div className="tabs" role="tablist" aria-label="Secciones del resultado" style={{ '--n': tabs.length, '--i': tabs.findIndex(([id]) => id === tab) }}>
+        {tabs.map(([id, t]) => (
           <button key={id} type="button" role="tab" aria-selected={tab === id} className={tab === id ? 'tab tab--activa' : 'tab'} onClick={() => setTab(id)}>{t}</button>
         ))}
         <i className="tabs__barra" aria-hidden="true" />
@@ -297,7 +318,7 @@ export default function Resultado({ r, meta, onNueva, onRepetir }) {
           <>
             <div className="res-fila">
               <PanelSemaforo p={p} />
-              <PanelContraste v={r.verificacion} corte={p.corte} />
+              {r.verificacion ? <PanelContraste v={r.verificacion} corte={p.corte} /> : <PanelPropia p={p} />}
             </div>
             <section className="panel aparece" style={{ '--d': '120ms' }} aria-label="Principales factores">
               <header className="panel__cab"><span>Principales factores</span><button type="button" className="enlace" onClick={() => setTab('factores')}>Ver todos →</button></header>
@@ -318,6 +339,7 @@ export default function Resultado({ r, meta, onNueva, onRepetir }) {
         {tab === 'factores' && <Contribuciones e={r.explicacion} onDetalle={setDetalle} />}
         {tab === 'variables' && <TablaVariables variables={r.explicacion.variables} descripciones={descripciones} onDetalle={setDetalle} />}
         {tab === 'tecnico' && <FichaTecnica r={r} />}
+        {tab === 'proceso' && propia && <ProcesoDatos r={r} onIrA={setTab} />}
       </div>
 
       {vDetalle && <DetalleVariable v={vDetalle} info={infoPorNombre.get(vDetalle.nombre)} onCerrar={() => setDetalle(null)} />}

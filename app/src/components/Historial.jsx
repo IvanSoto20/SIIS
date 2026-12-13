@@ -41,15 +41,15 @@ export default function Historial({ items, maximo, onVer, onEliminar, onVaciar }
           <tbody>
             {visibles.map((i) => {
               const { empresa, prediccion, verificacion } = i.resultado;
-              const quiebra = verificacion.resultado_real_2025.quiebra;
+              const quiebra = verificacion?.resultado_real_2025.quiebra;
               return (
                 <tr key={i.id}>
                   <td><span className={`etiqueta-sem etiqueta-sem--${prediccion.semaforo}`}>{prediccion.semaforo === 'rojo' ? 'Rojo' : 'Verde'}</span></td>
-                  <td><strong>{empresa.razon_social}</strong></td>
+                  <td><strong>{empresa.razon_social}</strong>{i.resultado.origen === 'propia' && <span className="insignia">Mi empresa</span>}</td>
                   <td className="mono">{empresa.nit}</td>
                   <td className="mono">{formatoFecha.format(new Date(i.fecha))}</td>
                   <td className="num mono">{porcentaje(prediccion.probabilidad)}</td>
-                  <td className={quiebra ? 'sube' : 'baja'}>{quiebra ? 'Quebró' : 'Sana'}</td>
+                  <td className={quiebra ? 'sube' : 'baja'}>{verificacion ? (quiebra ? 'Quebró' : 'Sana') : <span className="tenue">—</span>}</td>
                   <td className="acciones">
                     <button type="button" className="boton boton--sec" onClick={() => onVer(i)}>Ver</button>
                     <button type="button" className="boton boton--sec boton--peligro" onClick={() => onEliminar(i.id)} aria-label={`Eliminar ${empresa.razon_social} del historial`}>Quitar</button>
