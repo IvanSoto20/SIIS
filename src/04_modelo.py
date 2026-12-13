@@ -342,3 +342,22 @@ pred_oof = (prob_oof >= corte).astype(int)
 print("=== EVALUACION OOF  ===")
 print(cmx(y, pred_oof))
 print(report(y, pred_oof))
+
+# DATASET PARA EL DASHBOARD: NIT + DATOS DESCRIPTIVOS DE 2024 + RATIOS DEL MODELO (SIN MONTOS EN BRUTO)
+columnas_descriptivas = {
+    'Razón social de la sociedad_2024': 'Razon_Social',
+    'Clasificación Industrial Internacional Uniforme Versión 4 A.C (CIIU)_2024': 'CIIU',
+    'Estado actual_2024': 'Estado_Actual',
+    'Punto de Entrada_2024': 'Punto_Entrada',
+    'Concepto del Revisor fiscal en su informe_2024': 'Concepto_Revisor_Fiscal',
+    'Estos estados financieros presentan información reexpresada?_2024': 'Estados_Reexpresados',
+    'El Máximo Órgano Social aprobó distribuir utilidades del ejercicio inmediatamente anterior_2024': 'Distribuyo_Utilidades',
+}
+
+dashboard = pd.concat([
+    df_maestro[['NIT']],
+    df_maestro[list(columnas_descriptivas)].rename(columns=columnas_descriptivas),
+    x.rename(columns=lambda c: c.removesuffix('_2024')),
+], axis=1)
+
+print("Dataset del dashboard:", dashboard.shape)
